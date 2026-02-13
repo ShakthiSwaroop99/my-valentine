@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #d63384; /* A deep romantic pink */
+            --secondary-color: #ffdde1; /* Light pink background gradient */
+            --text-color: #444;
+            --polaroid-bg: #fff;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffdde1 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        /* Hero Section */
+        .header-section {
+            margin-bottom: 50px;
+            animation: fadeInDown 1.5s ease-out;
+        }
+        .header-section h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+        .header-section p {
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        /* Photo Gallery Section - The "Scattered Polaroids" look */
+        .gallery-section {
+            position: relative;
+            height: 600px; /* Adjust height based on how many photos you have */
+            margin: 60px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .polaroid {
+            background: var(--polaroid-bg);
+            padding: 15px 15px 40px 15px; /* Extra padding at bottom for the "caption" area */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: absolute;
+            transition: all 0.3s ease;
+            width: 250px; /* Fixed width for consistency */
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: contrast(1.1) sepia(10%); /* Slight vintage filter */
+        }
+
+        .polaroid p {
+            margin: 15px 0 0 0;
+            font-family: 'Dancing Script', cursive;
+            color: #666;
+            font-size: 1.2rem;
+        }
+
+        .polaroid:hover {
+            transform: scale(1.1) rotate(0deg) !important; /* Pop out on hover */
+            z-index: 100;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Positioning the polaroids haphazardly */
+        /* EDIT HERE: If you add more photos, create new classes for them */
+        .p1 { top: 10%; left: 5%; transform: rotate(-12deg); z-index: 1; }
+        .p2 { top: 20%; right: 5%; transform: rotate(8deg); z-index: 2; }
+        .p3 { bottom: 15%; left: 15%; transform: rotate(-5deg); z-index: 3; }
+        .p4 { bottom: 25%; right: 15%; transform: rotate(15deg); z-index: 1; }
+
+/* --- NEW VIDEO SECTION --- */
+        .video-section {
+            margin: 80px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .video-frame {
+            background: white;
+            padding: 20px 20px 60px 20px; /* Polaroid style */
+            box-shadow: 0 10px 30px rgba(214, 51, 132, 0.2);
+            border-radius: 5px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            transform: rotate(-2deg); /* Slight tilt for aesthetic */
+        }
+
+        /* The Heart Decor on Video */
+        .video-frame::before {
+            content: "❤️";
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+        }
+
+        .video-frame video {
+            width: 100%;
+            border-radius: 3px;
+            display: block;
+        }
+
+        .video-caption {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-top: 15px;
+        }
+
+
+        /* Interactive Section */
+        .interactive-section {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(214, 51, 132, 0.15);
+            margin-top: 50px;
+        }
+
+        .interactive-section h2 {
+            font-size: 2.5rem;
+        }
+
+        #reason-display {
+            font-size: 1.5rem;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            color: var(--primary-color);
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 10px rgba(214, 51, 132, 0.3);
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background-color: #c21b6c;
+        }
+
+        /* Footer section */
+        footer {
+            margin-top: 60px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        /* Simple Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive adjustments for mobile phones */
+        @media (max-width: 768px) {
+             /* On mobile, we stack the photos instead of scattering them too wide */
+            .gallery-section {
+                height: auto;
+                flex-direction: column;
+                position: static;
+            }
+            .polaroid {
+                position: static;
+                margin: 20px auto;
+                transform: rotate(0deg) !important;
+                width: 80%;
+            }
+             .header-section h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header-section">
+        <h1>Happy Valentine's Day, Harshi Bangara!</h1>
+        <p>I wanted to create something a little different to show you how much you mean to me. A little digital corner of the internet just for us.</p>
+    </div>
+
+
+    <div class="gallery-section">
+        
+        <div class="polaroid p1">
+            <img src="photo1.jpg" alt="Us">
+            <p>Our first trip</p>
+        </div>
+
+        <div class="polaroid p2">
+             <img src="photo2.jpg" alt="Us">
+             <p>My favorite smile</p>
+        </div>
+
+        <div class="polaroid p3">
+             <img src="photo3.jpg" alt="Us">
+             <p>The day we...</p>
+        </div>
+
+        <div class="polaroid p4">
+            <img src="photo4.jpg" alt="Us">
+            <p>Us being goofy</p>
+        </div>
+
+    </div>
+
+<div class="video-section">
+        <h2>A Special Moment ♡</h2>
+        <div class="video-frame">
+            <video controls>
+                <source src="our-video.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-caption">Thinking of you...</div>
+        </div>
+    </div>
+
+
+    <div class="interactive-section">
+        <h2>A Few Reasons Why I Love You...</h2>
+        <div id="reason-display">Click the button below...</div>
+        <button onclick="nextReason()" id="reason-btn">Tell me why ♡</button>
+    </div>
+
+    <footer>
+        <p>Forever yours, <br> Shakthi Putta</p>
+        <p style="font-size: 0.8em; margin-top: 20px;">Valentine's Day 2026</p>
+    </footer>
+
+</div>
+
+<script>
+    // EDIT HERE: This is the list of reasons.
+    // Keep them inside quotes "", and separate them with commas.
+    const reasons = [
+        "The way you keep me happy bangara.",
+	"The way you surprise me with so much efforts more than me.",
+        "Your love towards me is magical ya.",
+        "The way you show ur teeth when you're happy.",
+        "How comfortable I feel when I'm with you.",
+	"You are my everything my dear bangara.",
+        "Because you make every ordinary day feel like an adventure.",
+        "I love you more than yesterday, but less than tomorrow. Happy Valentine's Day, my love!" // Keep this as the last one
+    ];
+
+    let currentReasonIndex = 0;
+    const displayElement = document.getElementById('reason-display');
+    const buttonElement = document.getElementById('reason-btn');
+
+    function nextReason() {
+        // Fade out
+        displayElement.style.opacity = 0;
+
+        setTimeout(() => {
+            // Change text
+            displayElement.textContent = reasons[currentReasonIndex];
+            // Fade in
+            displayElement.style.opacity = 1;
+
+            // Move to next reason
+            currentReasonIndex++;
+
+            // If we reach the end of the list
+            if (currentReasonIndex >= reasons.length) {
+                buttonElement.textContent = "I love you forever ♡";
+                buttonElement.disabled = true;
+                buttonElement.style.backgroundColor = "#ccc";
+                buttonElement.style.transform = "none";
+            }
+        }, 500); // Wait 500ms for fade out before changing
+    }
+</script>
+
+</body>
+</html>
